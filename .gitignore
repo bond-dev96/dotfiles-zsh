@@ -1,0 +1,10 @@
+
+.DS_Store
+*.swp
+*.swo
+*~
+*.backup
+.config.backup*
+secrets/
+__pycache__/
+node_modules/
