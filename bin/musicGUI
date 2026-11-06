@@ -1,0 +1,23 @@
+#!/usr/bin/env zsh
+APP=io.github.htkhiem.Euphonica
+
+# 1. First run: add Flathub + install Euphonica (user scope, no sudo)
+if ! flatpak info "$APP" >/dev/null 2>&1; then
+  flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+  flatpak install -y --user flathub "$APP" || { echo "musicGUI: install failed"; exit 1 }
+fi
+
+# 2. Make sure MPD is up
+systemctl --user is-active --quiet mpd || systemctl --user start mpd
+
+# 3. Wait for MPD to answer on localhost:6600
+for i in {1..15}; do
+  mpc -q -h localhost -p 6600 status >/dev/null 2>&1 && break
+  sleep 0.5
+done
+mpc -q -h localhost -p 6600 status >/dev/null 2>&1 || {
+  echo "musicGUI: MPD not reachable on localhost:6600 (check bind_to_address in mpd.conf)"; exit 1
+}
+
+# 4. Launch detached
+setsid -f flatpak run "$APP" >/dev/null 2>&1

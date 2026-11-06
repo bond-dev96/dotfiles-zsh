@@ -1,0 +1,6 @@
+[Context]
+filesystems=home;!/run/user/1000/mpd;~/.config/mpd;xdg-run/mpd;
+
+[Environment]
+ADW_DEBUG_COLOR_SCHEME=prefer-dark
+GDK_DPI_SCALE=1.0
